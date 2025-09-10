@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Add Weekly Meeting Attendance</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #f4f6f9; }
+        .container {
+            width: 500px; margin: 50px auto; background: white; padding: 20px;
+            border-radius: 10px; box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        h2 { text-align: center; color: #333; }
+        label { font-weight: bold; display: block; margin-top: 10px; }
+        input, select, button {
+            width: 100%; padding: 8px; margin-top: 5px; border: 1px solid #ccc; border-radius: 5px;
+        }
+        button { background: #007BFF; color: white; border: none; cursor: pointer; }
+        button:hover { background: #0056b3; }
+        a { display: block; margin-top: 15px; text-align: center; text-decoration: none; color: #007BFF; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h2>Add Weekly Meeting Attendance</h2>
+    <form action="/submit" method="post">
+        <label>Date:</label>
+        <input type="date" name="date" required>
+
+        <label>Pushp No:</label>
+        <input type="text" name="pushp_no">
+
+        <label>Yuva Kendra:</label>
+        <select name="yuva_kendra" required>
+            {% for kendra in yuva_kendras %}
+              <option value="{{ kendra }}">{{ kendra }}</option>
+            {% endfor %}
+        </select>
+
+        <label>Bhav Feri Count:</label>
+        <input type="number" name="bhav_feri">
+
+        <label>Yuvan (names):</label>
+        <input type="text" name="yuvan" placeholder="Enter names">
+
+        <label>Taken By:</label>
+        <input type="text" name="taken_by">
+
+        <label>Video Kendra Yuvan:</label>
+        <input type="number" name="video_count">
+
+        <button type="submit">Save</button>
+    </form>
+
+    <a href="/view">📋 View Records</a>
+</div>
+</body>
+</html>

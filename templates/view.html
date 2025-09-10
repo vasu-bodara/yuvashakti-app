@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>View Attendance</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 min-h-screen flex items-center justify-center">
+  <div class="w-full max-w-5xl bg-white shadow-xl rounded-2xl p-8">
+    <h2 class="text-2xl font-bold text-center mb-6">📖 Attendance Records</h2>
+
+    <div class="overflow-x-auto">
+      <table class="w-full border border-gray-300 rounded-lg overflow-hidden">
+        <thead class="bg-blue-600 text-white">
+          <tr>
+            <th class="px-4 py-2">Date</th>
+            <th class="px-4 py-2">Pushp No</th>
+            <th class="px-4 py-2">Yuva Kendra</th>
+            <th class="px-4 py-2">Bhav Feri Count</th>
+            <th class="px-4 py-2">Yuvan Count</th>
+            <th class="px-4 py-2">Taken By</th>
+            <th class="px-4 py-2">Video Kendra Yuvan</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-gray-200 text-center">
+          {% for r in records %}
+          <tr class="hover:bg-gray-100">
+            <td class="px-4 py-2">{{ r.date }}</td>
+            <td class="px-4 py-2">{{ r.pushp_no }}</td>
+            <td class="px-4 py-2">{{ r.yuva_kendra }}</td>
+            <td class="px-4 py-2">{{ r.bhav_feri_count }}</td>
+            <td class="px-4 py-2">{{ r.yuvan_count }}</td>
+            <td class="px-4 py-2">{{ r.taken_by }}</td>
+            <td class="px-4 py-2">{{ r.video_kendra_yuvan }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+
+    <div class="text-center mt-6">
+      <a href="/add" class="text-blue-600 hover:underline">➕ Add New</a>
+    </div>
+  </div>
+</body>
+</html>
